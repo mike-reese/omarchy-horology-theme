@@ -20,11 +20,15 @@ omarchy theme install https://github.com/mike-reese/omarchy-horology-theme.git
 
 **Escapement** is the default wallpaper. Open **Super + Ctrl + Space** to choose another. Omarchy remembers your selection when you switch themes. Choosing Horology again while it is already active advances to the next wallpaper.
 
-| Ideal Head | Orbit | Sanguine |
-| :---: | :---: | :---: |
-| [![Ideal Head](backgrounds/2-ideal-head.png)](backgrounds/2-ideal-head.png) | [![Orbit](backgrounds/3-orbit.png)](backgrounds/3-orbit.png) | [![Sanguine](backgrounds/4-sanguine.png)](backgrounds/4-sanguine.png) |
+| Ideal Head | Orbit |
+| :---: | :---: |
+| [![Scarlet chalk profile beside a watch dial](backgrounds/2-ideal-head.png)](backgrounds/2-ideal-head.png) | [![Scarlet guilloché on midnight](backgrounds/3-orbit.png)](backgrounds/3-orbit.png) |
+| **Disegno** | **Atlas** |
+| [![Two studies in red and black chalk face one another on pale paper](backgrounds/4-disegno.png)](backgrounds/4-disegno.png) | [![A carved shoulder emerges from a block of rough marble against midnight](backgrounds/5-atlas.png)](backgrounds/5-atlas.png) |
 
-All four wallpapers are 2560 × 1440. To return directly to Escapement while Horology is active, run
+**Disegno** pairs two of Michelangelo’s ideal heads from the Ashmolean and the British Museum. **Atlas** shows [a detail of one of his unfinished *Prisoners*](https://commons.wikimedia.org/wiki/File:Michelangelo,_schiavo_detto_atlante_%28dettaglio%29.jpg). The shoulder is smooth, but the head is still inside the block.
+
+All five wallpapers are 2560 × 1440. To return directly to Escapement while Horology is active, run
 
 ```sh
 omarchy theme bg set "$HOME/.local/state/omarchy/current/theme/backgrounds/1-escapement.png"
@@ -46,7 +50,7 @@ Omarchy keeps the bar's opacity in your profile. Use `omarchy bar background opa
 
 ## Check a checkout
 
-Tested on Omarchy 4.6.1. The offline tests use Python 3.11 or newer and Bash. The preview command uses Omarchy and leaves the active theme in place.
+Tested on Omarchy 4.6.1. The offline tests use Python 3.11 or newer and Bash. The preview command leaves the active theme in place. It exits with a brightness warning for Disegno because the paper is intentionally light. Keep the bar opaque so its labels sit on midnight.
 
 ```sh
 python3 -B -m unittest discover -s tests -v

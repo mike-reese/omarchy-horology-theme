@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WALLPAPERS = ["1-escapement.png", "2-ideal-head.png", "3-orbit.png", "4-sanguine.png"]
+WALLPAPERS = ["1-escapement.png", "2-ideal-head.png", "3-orbit.png", "4-disegno.png", "5-atlas.png"]
 COLORS = tomllib.loads((ROOT / "colors.toml").read_text())
 
 

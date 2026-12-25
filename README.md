@@ -1,14 +1,22 @@
 # Horology
 
-A midnight [Omarchy](https://omarchy.org/) theme by [Mike Reese](https://mikereese.dev/). The scarlet pane borders and active widgets share a color. Terminal edits use lighter rose and mint so they stay readable on dark diff backgrounds.
+A midnight [Omarchy](https://omarchy.org/) theme by [Mike Reese](https://mikereese.dev/). Scarlet marks the focused pane and active widgets. Rose and mint keep code changes legible against dark backgrounds.
 
-![Escapement, a scarlet mechanical portrait crossing from opaline paper onto a midnight panel with a monogram](backgrounds/1-escapement.png)
+[![Horology desktop with a scarlet border around Tono on the left, btop above Neovim notes on the right, and gold peaks in the midnight bar](previews/working.png)](previews/working.png)
+
+**Tono with Rex** has focus on the left. On the right, **btop** shows a render in progress above workshop notes in **Neovim**. The screenshot uses sample data throughout.
+
+The [OmaStats](https://plugins.omarchy.org/plugin.html?id=crmne.omastats) graphs in the top bar turn gold at 85% utilization. The CPU is at 94%, and the GPU has just come back down. [OmaStats source](https://github.com/crmne/omastats) · [Bar setup](extras/README.md#bar-and-text-monogram)
 
 ## Install
 
 ```sh
 omarchy theme install https://github.com/mike-reese/omarchy-horology-theme.git
 ```
+
+## Wallpapers
+
+![Escapement, a scarlet mechanical portrait crossing from opaline paper onto a midnight panel with a monogram](backgrounds/1-escapement.png)
 
 **Escapement** is the default wallpaper. Open **Super + Ctrl + Space** to choose another. Omarchy remembers your selection when you switch themes. Choosing Horology again while it is already active advances to the next wallpaper.
 
@@ -28,6 +36,7 @@ omarchy theme bg set "$HOME/.local/state/omarchy/current/theme/backgrounds/1-esc
 | --- | --- |
 | Background and text | Midnight `#12161D` and opaline `#F1F3F8` |
 | Active border and bar icons | Scarlet `#C80828` |
+| OmaStats at 85% and above | Gold `#E3B341` |
 | Removals and additions | Rose `#FF94A2` and mint `#79DDBC` |
 | Selection | Slate `#2A3242` |
 

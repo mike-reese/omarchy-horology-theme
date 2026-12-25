@@ -1,0 +1,14 @@
+background       = "#1A202B"
+background-alpha = 1.0
+text             = "#F1F3F8"
+placeholder      = "#D2D6E0"
+text-error       = "#FF94A2"
+border           = "#5E6778"
+border-active    = "#C80828"
+border-width     = 2
+border-error-width = 3
+border-error     = "#FF94A2"
+border-alpha     = 1.0
+selection        = "#5889FF"
+selection-alpha  = 0.44
+monogram         = "sheared-didone"

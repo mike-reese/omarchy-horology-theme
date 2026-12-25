@@ -1,2 +1,45 @@
-# omarchy-horology-theme
-A midnight Omarchy theme with scarlet accents, four illustrated wallpapers and a watch dial for the lock screen and screensaver.
+# Horology
+
+A midnight [Omarchy](https://omarchy.org/) theme by [Mike Reese](https://mikereese.dev/). The scarlet pane borders and active widgets share a color. Terminal edits use lighter rose and mint so they stay readable on dark diff backgrounds.
+
+![Escapement, a scarlet mechanical portrait crossing from opaline paper onto a midnight panel with a monogram](backgrounds/1-escapement.png)
+
+## Install
+
+```sh
+omarchy theme install https://github.com/mike-reese/omarchy-horology-theme.git
+```
+
+**Escapement** is the default wallpaper. Open **Super + Ctrl + Space** to choose another. Omarchy remembers your selection when you switch themes. Choosing Horology again while it is already active advances to the next wallpaper.
+
+| Ideal Head | Orbit | Sanguine |
+| :---: | :---: | :---: |
+| [![Ideal Head](backgrounds/2-ideal-head.png)](backgrounds/2-ideal-head.png) | [![Orbit](backgrounds/3-orbit.png)](backgrounds/3-orbit.png) | [![Sanguine](backgrounds/4-sanguine.png)](backgrounds/4-sanguine.png) |
+
+All four wallpapers are 2560 × 1440. To return directly to Escapement while Horology is active, run
+
+```sh
+omarchy theme bg set "$HOME/.local/state/omarchy/current/theme/backgrounds/1-escapement.png"
+```
+
+## Desktop details
+
+| Surface | Palette |
+| --- | --- |
+| Background and text | Midnight `#12161D` and opaline `#F1F3F8` |
+| Active border and bar icons | Scarlet `#C80828` |
+| Removals and additions | Rose `#FF94A2` and mint `#79DDBC` |
+| Selection | Slate `#2A3242` |
+
+Omarchy keeps the bar's opacity in your profile. Use `omarchy bar background opaque` for a solid midnight bar, or follow the [optional desktop setup](extras/README.md) to have it switch back with your theme. The extras also cover OmaStats graphs, the monogram screensaver and the native lock view.
+
+[![Horology lock preview with the Sheared Didone monogram inside a watch dial](previews/lock-screen.png)](extras/README.md)
+
+## Check a checkout
+
+Tested on Omarchy 4.6.1. The offline tests use Python 3.11 or newer and Bash. The preview command uses Omarchy and leaves the active theme in place.
+
+```sh
+python3 -B -m unittest discover -s tests -v
+omarchy agent look theme .
+```

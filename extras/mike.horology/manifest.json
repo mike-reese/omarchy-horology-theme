@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "mike.horology",
+  "name": "Horology",
+  "version": "1.0.0",
+  "author": "Mike Reese",
+  "description": "An engraved watch dial for the native Omarchy screensaver.",
+  "kinds": [
+    "service"
+  ],
+  "entryPoints": {
+    "service": "Service.qml"
+  }
+}

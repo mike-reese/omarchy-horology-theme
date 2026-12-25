@@ -1,0 +1,53 @@
+#!/bin/bash
+set -euo pipefail
+
+current="$HOME/.local/state/omarchy/current"
+[[ -f $current/theme.name && $(<"$current/theme.name") == "${1:-}" ]] || exit 0
+# Keep the native text treatment available while the vector layer loads.
+logo="$HOME/.config/omarchy/branding/screensaver.txt"
+mark="$HOME/.config/omarchy/themes/horology/screensaver.txt"
+default="$OMARCHY_PATH/logo.txt"
+if [[ $1 == horology && -s $mark ]] && cmp -s "$logo" "$default"; then
+  cp "$mark" "$logo"
+elif [[ $1 != horology && -s $default ]] && cmp -s "$logo" "$mark"; then
+  cp "$default" "$logo"
+fi
+
+# Omarchy's glass toggle is global. Remember it once per visit to this theme.
+previous="$HOME/.local/state/omarchy/horology-bar"
+if [[ $1 == horology && ! -e $previous ]]; then
+  background=$(omarchy-bar background)
+  if [[ $background == glassy || $background == none ]]; then
+    printf '%s\n' "$background" > "$previous"
+    omarchy-bar background opaque
+  fi
+elif [[ $1 != horology && -f $previous ]]; then
+  background=$(<"$previous")
+  if [[ $(omarchy-bar background) == opaque && ( $background == glassy || $background == none ) ]]; then
+    omarchy-bar background "$background"
+  fi
+  rm -f "$previous"
+fi
+
+source omarchy-shell-config
+
+# OmaStats reads its graph colors separately from the bar's active icons.
+palette='{
+  "utilizationColors": true,
+  "utilizationLowColor": "#C80828",
+  "utilizationNormalColor": "#C80828",
+  "utilizationWarningColor": "#C80828",
+  "utilizationCriticalColor": "#E3B341"
+}'
+update='
+  def shade:
+    if type != "object" or .id != "crmne.omastats" then .
+    elif $theme == "horology" and (any(keys[]; in($palette)) | not) then . + $palette
+    elif $theme != "horology" and . == (. + $palette) then delpaths($palette | keys | map([.]))
+    else . end;
+  (.bar.layout[]?[]?) |= shade
+'
+args=(--arg theme "$1" --argjson palette "$palette")
+if jq -e "${args[@]}" ". != ($update)" "$(source_file)" >/dev/null; then
+  commit "$update" "${args[@]}"
+fi

@@ -4,7 +4,9 @@ The [theme](../README.md) works on its own. These extras are separate copies in 
 
 ## Bar and text monogram
 
-The [theme hook](50-horology) remembers a glassy or transparent bar and restores it when you leave Horology. It colors uncustomized OmaStats graphs scarlet below 85% utilization and amber at the critical threshold. It switches Omarchy’s default text logo to the monogram while this theme is active and preserves custom artwork.
+The [theme hook](50-horology) remembers a glassy or transparent bar and restores it when you leave Horology. It switches Omarchy’s default text logo to the monogram while this theme is active and preserves custom artwork.
+
+The graphs in the [desktop screenshot](../previews/working.png) come from [OmaStats](https://plugins.omarchy.org/plugin.html?id=crmne.omastats) by Carmine Paolino. To add them, [install the plugin](https://github.com/crmne/omastats#install) before applying the hook. The hook sets the graphs to scarlet below 85% and gold at 85% and above. It preserves any colors you’ve already configured.
 
 With Horology selected, run
 
@@ -15,6 +17,8 @@ omarchy theme refresh
 ```
 
 For automatic restoration, install this hook while your usual bar style is still selected.
+
+To match the screenshot, open OmaStats and press `s` for [settings](https://github.com/crmne/omastats#configuring). Under **Bar**, choose graphs for CPU, memory and GPU. Use space-used rings for disks. Available devices vary by machine.
 
 ## Screensaver dial
 
